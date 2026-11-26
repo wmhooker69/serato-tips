@@ -1,0 +1,13 @@
+{
+  "name": "serato-tips",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Serato DJ Pro tips & tricks site with shared ratings and comments",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

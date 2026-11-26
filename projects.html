@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Serato DJ Pro Tips &amp; Tricks</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="index.html" class="logo">Serato<span>Tips</span></a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-header">
+      <h1>Projects</h1>
+      <p>Gear I recommend, playlists by genre, and the record pools I use. Filter by category below.</p>
+    </section>
+
+    <p class="server-status" id="server-status" role="status" hidden></p>
+
+    <div class="filter-bar" role="toolbar" aria-label="Filter projects by category">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="equipment">DJ Equipment</button>
+      <button class="filter-btn" data-filter="playlists">Playlists</button>
+      <button class="filter-btn" data-filter="pools">Record Pools</button>
+    </div>
+
+    <!-- DJ EQUIPMENT -->
+    <section class="category" data-category="equipment">
+      <h2 class="category-title">DJ Equipment Recommendations</h2>
+
+      <div class="overall-rating" id="overall-rating">
+        <div class="overall-head">
+          <span class="overall-title">Average equipment rating</span>
+          <span class="overall-score">&mdash;</span>
+        </div>
+        <div class="avg-bar large"><span class="avg-fill"></span></div>
+        <span class="overall-count">No ratings yet. Rate the gear below!</span>
+      </div>
+
+      <div class="card-grid">
+        <article class="card" data-id="eq-flx4">
+          <span class="tag">Controller</span>
+          <h3>Pioneer DJ DDJ-FLX4</h3>
+          <p>Affordable 2-channel controller with Smart CFX and Smart Fader. Perfect first controller for Serato DJ Lite/Pro.</p>
+          <a href="https://www.pioneerdj.com/" target="_blank" rel="noopener" class="card-link">View product &rarr;</a>
+          <div class="review-box"></div>
+        </article>
+
+        <article class="card" data-id="eq-raneone">
+          <span class="tag">Controller</span>
+          <h3>Rane ONE</h3>
+          <p>Motorized 7" platters that feel like real vinyl. Built specifically for Serato DJ Pro scratch performance.</p>
+          <a href="https://www.rane.com/" target="_blank" rel="noopener" class="card-link">View product &rarr;</a>
+          <div class="review-box"></div>
+        </article>
+
+        <article class="card" data-id="eq-raneperformer">
+          <span class="tag">Controller</span>
+          <h3>Rane Performer</h3>
+          <p>4-channel all-in-one controller with motorized 7" platters, built-in Stems controls and FX paddles for Serato DJ Pro.</p>
+          <a href="https://www.rane.com/" target="_blank" rel="noopener" class="card-link">View product &rarr;</a>
+          <div class="review-box"></div>
+        </article>
+
+        <article class="card" data-id="eq-mixon">
+          <span class="tag">Controller</span>
+          <h3>Reloop Mixon 8 Pro</h3>
+          <p>4-channel pro controller with jog displays, stems controls and a built-in screen-free workflow for Serato.</p>
+          <a href="https://www.reloop.com/" target="_blank" rel="noopener" class="card-link">View product &rarr;</a>
+          <div class="review-box"></div>
+        </article>
+
+        <article class="card" data-id="eq-headphones">
+          <span class="tag">Headphones</span>
+          <h3>Sennheiser HD 25</h3>
+          <p>The booth classic: light, loud, rugged and isolating. Replaceable parts keep them going for years.</p>
+          <a href="https://www.sennheiser.com/" target="_blank" rel="noopener" class="card-link">View product &rarr;</a>
+          <div class="review-box"></div>
+        </article>
+      </div>
+
+      <!-- CLIENT SELECTIONS -->
+      <div class="client-picks">
+        <h3 class="genre-title">Client Selections</h3>
+        <p class="section-note">Got gear you swear by? Add it here with your rating.</p>
+
+        <form id="pick-form" class="pick-form" novalidate>
+          <div class="form-group">
+            <label for="pick-name">Equipment name</label>
+            <input type="text" id="pick-name" name="name" maxlength="80" placeholder="e.g. Rane Seventy-Two MKII">
+            <span class="error-msg" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <label for="pick-type">Type</label>
+            <select id="pick-type" name="type">
+              <option>Controller</option>
+              <option>Mixer</option>
+              <option>Turntable</option>
+              <option>Headphones</option>
+              <option>Speakers</option>
+              <option>Other</option>
+            </select>
+            <span class="error-msg"></span>
+          </div>
+          <div class="form-group full">
+            <label for="pick-desc">Why you recommend it <span class="optional">(optional)</span></label>
+            <textarea id="pick-desc" name="description" rows="2" maxlength="300"></textarea>
+            <span class="error-msg"></span>
+          </div>
+          <div class="form-group">
+            <label for="pick-link">Link <span class="optional">(optional)</span></label>
+            <input type="url" id="pick-link" name="link" placeholder="https://...">
+            <span class="error-msg" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <span class="field-label">Your rating</span>
+            <div id="pick-rating"></div>
+            <span class="error-msg" id="pick-rating-error" aria-live="polite"></span>
+          </div>
+          <div class="full">
+            <button type="submit" class="btn btn-primary">Add Selection</button>
+            <p class="post-error" id="pick-form-error" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <div class="card-grid" id="client-grid">
+          <p class="empty-note">No client selections yet. Be the first to add one!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAYLISTS BY GENRE -->
+    <section class="category" data-category="playlists">
+      <h2 class="category-title">Playlists by Genre</h2>
+
+      <h3 class="genre-title">Hip-Hop</h3>
+      <div class="card-grid">
+        <article class="card">
+          <span class="tag">Hip-Hop</span>
+          <h3>90s Boom Bap Essentials</h3>
+          <p>Golden-era classics around 88–96 BPM. Great for warm-up sets and scratch practice.</p>
+          <a href="https://serato.com/playlists" target="_blank" rel="noopener" class="card-link">Open playlist &rarr;</a>
+        </article>
+        <article class="card">
+          <span class="tag">Hip-Hop</span>
+          <h3>Modern Trap Peak Time</h3>
+          <p>High-energy 140 BPM bangers with big drops for the peak of the night.</p>
+          <a href="https://serato.com/playlists" target="_blank" rel="noopener" class="card-link">Open playlist &rarr;</a>
+        </article>
+      </div>
+
+      <h3 class="genre-title">House</h3>
+      <div class="card-grid">
+        <article class="card">
+          <span class="tag">House</span>
+          <h3>Deep House Sunset</h3>
+          <p>Smooth 120–122 BPM grooves for rooftop and lounge sets.</p>
+          <a href="https://serato.com/playlists" target="_blank" rel="noopener" class="card-link">Open playlist &rarr;</a>
+        </article>
+        <article class="card">
+          <span class="tag">House</span>
+          <h3>Tech House Drivers</h3>
+          <p>Rolling basslines at 124–128 BPM that keep the floor locked in.</p>
+          <a href="https://serato.com/playlists" target="_blank" rel="noopener" class="card-link">Open playlist &rarr;</a>
+        </article>
+      </div>
+
+      <h3 class="genre-title">R&amp;B</h3>
+      <div class="card-grid">
+        <article class="card">
+          <span class="tag">R&amp;B</span>
+          <h3>Throwback R&amp;B Slow Jams</h3>
+          <p>90s and early-2000s favorites for late-night vibes and easy blends.</p>
+          <a href="https://serato.com/playlists" target="_blank" rel="noopener" class="card-link">Open playlist &rarr;</a>
+        </article>
+      </div>
+
+      <h3 class="genre-title">Latin</h3>
+      <div class="card-grid">
+        <article class="card">
+          <span class="tag">Latin</span>
+          <h3>Reggaeton &amp; Dembow</h3>
+          <p>90–100 BPM party starters. Pair with Serato's key-sync for smooth transitions.</p>
+          <a href="https://serato.com/playlists" target="_blank" rel="noopener" class="card-link">Open playlist &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- RECORD POOLS -->
+    <section class="category" data-category="pools">
+      <h2 class="category-title">Record Pools</h2>
+      <div class="card-grid">
+        <article class="card" data-id="pool-bpm">
+          <span class="tag">Record Pool</span>
+          <h3>BPM Supreme</h3>
+          <p>Huge catalog of clean, dirty and intro edits across open-format genres.</p>
+          <a href="https://www.bpmsupreme.com/" target="_blank" rel="noopener" class="card-link">Visit site &rarr;</a>
+          <div class="rating" data-id="pool-bpm" role="radiogroup" aria-label="Rate BPM Supreme"></div>
+        </article>
+        <article class="card" data-id="pool-djcity">
+          <span class="tag">Record Pool</span>
+          <h3>DJcity</h3>
+          <p>Long-running pool known for exclusive edits and a strong hip-hop and R&amp;B selection.</p>
+          <a href="https://www.djcity.com/" target="_blank" rel="noopener" class="card-link">Visit site &rarr;</a>
+          <div class="rating" data-id="pool-djcity" role="radiogroup" aria-label="Rate DJcity"></div>
+        </article>
+        <article class="card" data-id="pool-zipdj">
+          <span class="tag">Record Pool</span>
+          <h3>ZipDJ</h3>
+          <p>Fast downloads, crate-ready packs and solid club, Latin and pop coverage.</p>
+          <a href="https://www.zipdj.com/" target="_blank" rel="noopener" class="card-link">Visit site &rarr;</a>
+          <div class="rating" data-id="pool-zipdj" role="radiogroup" aria-label="Rate ZipDJ"></div>
+        </article>
+        <article class="card" data-id="pool-clubkillers">
+          <span class="tag">Record Pool</span>
+          <h3>Club Killers</h3>
+          <p>Remixes, mashups and edits from a community of working club DJs.</p>
+          <a href="https://www.clubkillers.com/" target="_blank" rel="noopener" class="card-link">Visit site &rarr;</a>
+          <div class="rating" data-id="pool-clubkillers" role="radiogroup" aria-label="Rate Club Killers"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span class="year"></span> Serato DJ Pro Tips &amp; Tricks. Not affiliated with Serato.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

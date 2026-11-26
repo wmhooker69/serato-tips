@@ -1,0 +1,7 @@
+# Visitor ratings/comments saved by server.js
+data/
+
+# OS / tooling
+.DS_Store
+node_modules/
+*.tmp
