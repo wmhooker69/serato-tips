@@ -103,13 +103,17 @@ const poolRenderers = [];
 let serverOnline = false;
 let apiBase = null; // '' = same server as the page, or 'http://localhost:3000'
 
-const OFFLINE_MSG = 'Can\'t reach the ratings server. Start it with "npm start" in the project folder, then try again.';
+const IS_LOCAL = location.protocol === 'file:' || ['localhost', '127.0.0.1', ''].includes(location.hostname);
+const OFFLINE_MSG = IS_LOCAL
+  ? 'Can\'t reach the ratings server. Start it with "npm start" in the project folder, then try again.'
+  : 'Can\'t reach the ratings server right now. Please try again in a moment.';
 
 // The page may be opened from the Node server itself, from a file (file://),
 // or from a preview tool like VS Code Live Server. Try each place the API could be.
 function apiCandidates() {
   const local = 'http://localhost:3000';
-  return location.protocol.startsWith('http') ? ['', local] : [local];
+  if (!location.protocol.startsWith('http')) return [local];
+  return IS_LOCAL ? ['', local] : [''];
 }
 
 async function connectToServer() {
