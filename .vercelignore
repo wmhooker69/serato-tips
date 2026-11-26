@@ -1,0 +1,3 @@
+# Local-only files: keep them out of Vercel deployments
+dev-server.js
+data/

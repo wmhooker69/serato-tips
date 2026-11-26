@@ -3,8 +3,10 @@
 // (or in Upstash Redis if its environment variables are set).
 // No dependencies, run with:  npm start   (then open http://localhost:3000)
 //
-// On Vercel this file is not used: the pages are served as static files and
-// the API runs from the functions in /api, which share the logic in lib/api.js.
+// On Vercel this file is not used (and is listed in .vercelignore): the pages are
+// served as static files and the API runs from the functions in /api, which share
+// the logic in lib/api.js. It's deliberately not named server.js, because Vercel
+// would detect that name and route the whole site through it.
 
 const http = require('node:http');
 const fs = require('node:fs');
@@ -36,7 +38,7 @@ function readJson(req) {
   });
 }
 
-/* ---------- static files (only the public site, never data/, lib/ or server.js) ---------- */
+/* ---------- static files (only the public site, never data/, lib/ or dev-server.js) ---------- */
 const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
